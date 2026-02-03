@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎪 Fun House Photo Booth</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="funhouse-container">
+        <header class="carnival-header">
+            <h1 class="funhouse-title">🎪 Fun House Photo Booth 🎪</h1>
+            <p class="carnival-subtitle">Step right up and capture the magic!</p>
+        </header>
+
+        <main class="booth-main">
+            <div class="preview-stage">
+                <div class="video-frame carnival-frame">
+                    <video id="camera-preview" class="camera-feed" autoplay playsinline></video>
+                    <canvas id="overlay-canvas" class="overlay-canvas"></canvas>
+                </div>
+                <canvas id="photo-canvas" class="photo-canvas"></canvas>
+            </div>
+
+            <div class="loading-indicator" id="loading-indicator">
+                <div class="spinner"></div>
+                <p>Loading face detection models...</p>
+            </div>
+
+            <section class="filter-carousel">
+                <h2 class="filter-title">✨ Choose Your Filter ✨</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="none">🚫 None</button>
+                    <button class="filter-btn" data-filter="snowflakes">❄️ Snow</button>
+                    <button class="filter-btn" data-filter="antlers">🦌 Antlers</button>
+                    <button class="filter-btn" data-filter="beard">🎅 Beard</button>
+                    <button class="filter-btn" data-filter="sparkles">✨ Sparkles</button>
+                    <button class="filter-btn" data-filter="stretch">🪞 Stretch</button>
+                    <button class="filter-btn" data-filter="squeeze">🎪 Squeeze</button>
+                    <button class="filter-btn" data-filter="rainbow">🌈 Rainbow</button>
+                    <button class="filter-btn" data-filter="clown">🤡 Clown</button>
+                </div>
+            </section>
+
+            <section class="control-panel">
+                <button id="capture-btn" class="control-btn capture-btn">
+                    📸 Capture Photo
+                </button>
+                <button id="switch-btn" class="control-btn switch-btn">
+                    🔄 Switch Camera
+                </button>
+                <button id="download-btn" class="control-btn download-btn" disabled>
+                    💾 Download Photo
+                </button>
+            </section>
+
+            <div id="captured-preview" class="captured-preview hidden">
+                <h3>📸 Your Photo</h3>
+                <img id="captured-image" alt="Captured photo">
+                <button id="retake-btn" class="control-btn retake-btn">🔄 Retake</button>
+            </div>
+        </main>
+
+        <footer class="carnival-footer">
+            <p>🎠 Made with fun & magic 🎡</p>
+        </footer>
+    </div>
+
+    <script src="filters.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

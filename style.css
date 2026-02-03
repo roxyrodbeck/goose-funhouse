@@ -1,0 +1,548 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Luckiest+Guy&family=Bangers&display=swap');
+
+/* CSS Variables */
+:root {
+    --primary-red: #ff3366;
+    --primary-yellow: #ffcc00;
+    --primary-purple: #9933ff;
+    --dark-bg: #1a0a2e;
+    --darker-bg: #0d0515;
+    --glow-pink: rgba(255, 51, 102, 0.5);
+    --glow-yellow: rgba(255, 204, 0, 0.5);
+    --glow-purple: rgba(153, 51, 255, 0.5);
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, #16082a 50%, var(--darker-bg) 100%);
+    background-attachment: fixed;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Animated Background Stars */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, var(--primary-yellow), transparent),
+        radial-gradient(2px 2px at 40px 70px, var(--primary-purple), transparent),
+        radial-gradient(2px 2px at 50px 160px, var(--primary-red), transparent),
+        radial-gradient(2px 2px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, var(--primary-yellow), transparent),
+        radial-gradient(2px 2px at 160px 120px, var(--primary-purple), transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Main Container */
+.funhouse-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Carnival Header with Stripes */
+.carnival-header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--primary-red),
+        var(--primary-red) 10px,
+        var(--primary-yellow) 10px,
+        var(--primary-yellow) 20px
+    );
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    box-shadow: 
+        0 8px 32px var(--glow-pink),
+        0 0 60px var(--glow-yellow);
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #fff;
+}
+
+.carnival-header::before {
+    content: '★ ★ ★ ★ ★ ★ ★';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: var(--primary-purple);
+    letter-spacing: 15px;
+    text-shadow: 0 0 10px var(--glow-purple);
+}
+
+.carnival-header::after {
+    content: '★ ★ ★ ★ ★ ★ ★';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: var(--primary-purple);
+    letter-spacing: 15px;
+    text-shadow: 0 0 10px var(--glow-purple);
+}
+
+.funhouse-title {
+    font-family: 'Creepster', cursive;
+    font-size: 3rem;
+    color: var(--dark-bg);
+    text-shadow: 
+        3px 3px 0 #fff, 
+        6px 6px 0 var(--primary-purple),
+        0 0 30px var(--glow-purple);
+    animation: bounce 2s ease-in-out infinite;
+    letter-spacing: 3px;
+}
+
+.carnival-subtitle {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.2rem;
+    color: var(--dark-bg);
+    margin-top: 0.5rem;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+/* Main Booth Area */
+.booth-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Preview Stage */
+.preview-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-frame {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.carnival-frame {
+    border: 8px solid;
+    border-image: repeating-linear-gradient(
+        45deg,
+        var(--primary-red),
+        var(--primary-red) 10px,
+        var(--primary-yellow) 10px,
+        var(--primary-yellow) 20px
+    ) 8;
+    box-shadow: 
+        0 0 30px var(--glow-yellow),
+        0 0 60px var(--glow-pink),
+        inset 0 0 30px var(--glow-purple);
+    background: #000;
+}
+
+.camera-feed {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    transform: scaleX(-1);
+}
+
+.overlay-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scaleX(-1);
+}
+
+.photo-canvas {
+    display: none;
+}
+
+/* Loading Indicator */
+.loading-indicator {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    margin: 0 auto;
+    max-width: 300px;
+}
+
+.loading-indicator.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--primary-purple);
+    border-top: 4px solid var(--primary-yellow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-indicator p {
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--primary-yellow);
+    font-size: 0.9rem;
+}
+
+/* Filter Section */
+.filter-carousel {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 2px solid var(--primary-purple);
+    box-shadow: 0 0 20px var(--glow-purple);
+}
+
+.filter-title {
+    font-family: 'Creepster', cursive;
+    font-size: 1.8rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+    text-shadow: 
+        2px 2px 0 var(--primary-red),
+        0 0 20px var(--glow-yellow);
+    animation: glow-text 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-text {
+    from { text-shadow: 2px 2px 0 var(--primary-red), 0 0 10px var(--glow-yellow); }
+    to { text-shadow: 2px 2px 0 var(--primary-red), 0 0 30px var(--glow-yellow), 0 0 40px var(--glow-pink); }
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.filter-btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1rem;
+    padding: 0.7rem 1.2rem;
+    border: 3px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--primary-purple), #6600cc);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--glow-purple);
+}
+
+.filter-btn:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 6px 25px var(--glow-purple);
+    border-color: var(--primary-yellow);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--primary-yellow), #ff9900);
+    color: var(--dark-bg);
+    transform: scale(1.15);
+    border-color: #fff;
+    box-shadow: 
+        0 0 20px var(--glow-yellow),
+        0 0 40px var(--glow-pink);
+    animation: pulse-btn 1s ease-in-out infinite;
+}
+
+@keyframes pulse-btn {
+    0%, 100% { box-shadow: 0 0 20px var(--glow-yellow), 0 0 40px var(--glow-pink); }
+    50% { box-shadow: 0 0 30px var(--glow-yellow), 0 0 60px var(--glow-pink), 0 0 80px var(--glow-purple); }
+}
+
+/* Control Panel */
+.control-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.control-btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1.3rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.control-btn:hover::before {
+    left: 100%;
+}
+
+.capture-btn {
+    background: linear-gradient(135deg, var(--primary-red), #cc0044);
+    color: #fff;
+    animation: pulse-capture 1.5s ease-in-out infinite;
+    box-shadow: 0 6px 25px var(--glow-pink);
+    border: 3px solid #fff;
+}
+
+@keyframes pulse-capture {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 25px var(--glow-pink);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 8px 35px var(--glow-pink), 0 0 50px var(--glow-yellow);
+    }
+}
+
+.capture-btn:hover {
+    animation: none;
+    transform: scale(1.1);
+    box-shadow: 0 10px 40px var(--glow-pink);
+}
+
+.switch-btn {
+    background: linear-gradient(135deg, var(--primary-purple), #6600cc);
+    color: #fff;
+    box-shadow: 0 6px 25px var(--glow-purple);
+    border: 3px solid var(--primary-yellow);
+}
+
+.switch-btn:hover {
+    transform: scale(1.05) rotate(5deg);
+    box-shadow: 0 8px 35px var(--glow-purple);
+}
+
+.download-btn {
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: var(--dark-bg);
+    box-shadow: 0 6px 25px rgba(0, 200, 83, 0.5);
+    border: 3px solid #fff;
+}
+
+.download-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 8px 35px rgba(0, 200, 83, 0.7);
+}
+
+.download-btn:disabled {
+    background: #666;
+    color: #999;
+    cursor: not-allowed;
+    box-shadow: none;
+    border-color: #555;
+}
+
+.retake-btn {
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: #fff;
+    box-shadow: 0 6px 25px rgba(255, 152, 0, 0.5);
+    border: 3px solid #fff;
+}
+
+.retake-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 35px rgba(255, 152, 0, 0.7);
+}
+
+/* Captured Preview */
+.captured-preview {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    border: 3px solid var(--primary-yellow);
+    box-shadow: 0 0 30px var(--glow-yellow);
+}
+
+.captured-preview.hidden {
+    display: none;
+}
+
+.captured-preview h3 {
+    font-family: 'Creepster', cursive;
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+}
+
+.captured-preview img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px var(--glow-pink);
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+.carnival-footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: auto;
+}
+
+.carnival-footer p {
+    font-family: 'Luckiest Guy', cursive;
+    color: var(--primary-yellow);
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px var(--glow-yellow);
+    animation: bounce 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px var(--glow-yellow), 0 0 20px var(--glow-pink); }
+    to { box-shadow: 0 0 30px var(--glow-yellow), 0 0 50px var(--glow-pink), 0 0 70px var(--glow-purple); }
+}
+
+/* Flash effect on capture */
+@keyframes flash {
+    0% { opacity: 1; background: #fff; }
+    100% { opacity: 0; background: transparent; }
+}
+
+.flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    pointer-events: none;
+    animation: flash 0.3s ease-out forwards;
+    z-index: 9999;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .funhouse-title {
+        font-size: 2.2rem;
+    }
+
+    .carnival-subtitle {
+        font-size: 1rem;
+    }
+
+    .filter-title {
+        font-size: 1.4rem;
+    }
+
+    .filter-btn {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.9rem;
+    }
+
+    .control-btn {
+        font-size: 1.1rem;
+        padding: 0.9rem 1.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .funhouse-container {
+        padding: 0.5rem;
+    }
+
+    .funhouse-title {
+        font-size: 1.8rem;
+    }
+
+    .carnival-header {
+        padding: 1.5rem 0.5rem;
+    }
+
+    .carnival-header::before,
+    .carnival-header::after {
+        display: none;
+    }
+
+    .filter-buttons {
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.7rem;
+    }
+
+    .control-panel {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .control-btn {
+        width: 100%;
+        max-width: 280px;
+        font-size: 1rem;
+        padding: 0.8rem 1.2rem;
+    }
+}
